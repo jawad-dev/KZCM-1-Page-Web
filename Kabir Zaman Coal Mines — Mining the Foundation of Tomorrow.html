@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<!-- saved from url=(0058)file:///C:/Users/Hafeez/Desktop/Portfolio/index.html#media -->
+<html lang="en" style="scroll-behavior: smooth;"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kabir Zaman Coal Mines — Mining the Foundation of Tomorrow</title>
+<meta name="description" content="Kabir Zaman Coal Mines — a family-owned coal mining enterprise built on safety, scale, and three generations of extraction excellence.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./Kabir Zaman Coal Mines — Mining the Foundation of Tomorrow_files/css2" rel="stylesheet">
+
+<style>
+/* ============================================================
+   KABIR ZAMAN COAL MINES — DESIGN TOKENS
+   Palette:
+     --void:      #0a0908   deep earth / void black
+     --shale:     #181613   shale rock surface
+     --rock:      #2c2722   raw rock / lifted panels
+     --rock-2:    #3d3833   lighter rock edge / borders
+     --amber:     #d4922e   safety amber (primary accent)
+     --amber-hot: #f7b84b   hot amber glow (hover/active)
+     --limestone: #ece7da   primary text (warm off-white)
+     --ash:       #9a9386   secondary / muted text
+   Type:
+     Display:  'Archivo Expanded' 800/900 — stamped, industrial, condensed-wide
+     Body:     'Space Grotesk' — geometric, technical
+     Mono:     'JetBrains Mono' — data, depth-gauge readouts, stats
+   Signature element: the DEPTH GAUGE — a vertical strata-meter fixed to the
+   left edge of the viewport that fills/marks as the user scrolls deeper into
+   the page, echoing a mine shaft depth instrument. Section numbers are
+   reframed as depth readings (e.g. "—120m") rather than generic 01/02/03.
+   ============================================================ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root{
+  --void: #0a0908;
+  --shale: #161412;
+  --rock: #221f1b;
+  --rock-2: #3d3833;
+  --amber: #d4922e;
+  --amber-hot: #f7b84b;
+  --limestone: #ece7da;
+  --ash: #978f82;
+  --ease: cubic-bezier(.22,1,.36,1);
+}
+
+html{ scroll-behavior: smooth; background: var(--void); }
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior: auto; }
+  *{ animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+body{
+  font-family: 'Space Grotesk', sans-serif;
+  background: var(--void);
+  color: var(--limestone);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection{ background: var(--amber); color: var(--void); }
+
+::-webkit-scrollbar{ width: 9px; }
+::-webkit-scrollbar-track{ background: var(--shale); }
+::-webkit-scrollbar-thumb{ background: var(--rock-2); border-radius: 0; }
+::-webkit-scrollbar-thumb:hover{ background: var(--amber); }
+
+a{ color: inherit; text-decoration: none; }
+img{ display: block; max-width: 100%; }
+button{ font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+.display{
+  font-family: 'Archivo Expanded', sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  line-height: 0.96;
+}
+.mono{ font-family: 'JetBrains Mono', monospace; }
+
+.eyebrow{
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--amber);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.eyebrow::before{
+  content: '';
+  width: 28px; height: 1px;
+  background: var(--amber);
+}
+
+.wrap{
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+@media (max-width: 900px){ .wrap{ padding: 0 24px; } }
+
+.section{ position: relative; padding: 160px 0; }
+@media (max-width: 900px){ .section{ padding: 100px 0; } }
+
+/* ---------- grain / vignette overlay ---------- */
+.grain{
+  position: fixed; inset: 0; z-index: 9000;
+  pointer-events: none; opacity: 0.045; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============================================================
+   SIGNATURE: DEPTH GAUGE (fixed vertical strata meter)
+   ============================================================ */
+.depth-gauge{
+  position: fixed;
+  left: 0; top: 0; bottom: 0;
+  width: 34px;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(180deg, rgba(10,9,8,0) 0%, rgba(10,9,8,.4) 100%);
+  border-right: 1px solid rgba(212,146,46,0.12);
+}
+.depth-gauge .track{
+  position: relative;
+  width: 1px;
+  flex: 1;
+  background: rgba(236,231,218,0.1);
+  margin: 24px 0;
+}
+.depth-gauge .fill{
+  position: absolute; left: 0; top: 0; width: 100%;
+  height: 0%;
+  background: linear-gradient(180deg, var(--amber-hot), var(--amber));
+  box-shadow: 0 0 12px rgba(212,146,46,0.7);
+  transition: height .08s linear;
+}
+.depth-gauge .readout{
+  position: absolute;
+  left: 16px; top: 0;
+  transform: translateY(-50%);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: var(--amber);
+  white-space: nowrap;
+  transition: top .08s linear;
+}
+.depth-gauge .cap{
+  font-size: 0.6rem;
+  color: var(--ash);
+  letter-spacing: 0.2em;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+@media (max-width: 700px){ .depth-gauge{ display: none; } }
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+.nav{
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 28px 48px;
+  transition: padding .4s var(--ease), background .4s var(--ease), backdrop-filter .4s var(--ease), border-color .4s var(--ease);
+  border-bottom: 1px solid transparent;
+}
+.nav.scrolled{
+  padding: 16px 48px;
+  background: rgba(10,9,8,0.78);
+  backdrop-filter: blur(16px) saturate(140%);
+  border-bottom: 1px solid rgba(212,146,46,0.14);
+}
+@media (max-width: 900px){
+  .nav, .nav.scrolled{ padding: 18px 24px; }
+}
+
+.logo{
+  display: flex; align-items: center; gap: 12px;
+  font-family: 'Archivo Expanded', sans-serif;
+  font-weight: 900;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.logo .mark{
+  width: 34px; height: 34px;
+  position: relative;
+  flex-shrink: 0;
+}
+.logo .mark svg{ width: 100%; height: 100%; }
+.logo .name span{ display: block; }
+.logo .name .sub{
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 400;
+  font-size: 0.55rem;
+  letter-spacing: 0.28em;
+  color: var(--amber);
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.nav-links{
+  display: flex; align-items: center; gap: 44px;
+  list-style: none;
+}
+.nav-links a{
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--limestone);
+  position: relative;
+  padding-bottom: 6px;
+  transition: color .3s;
+}
+.nav-links a::after{
+  content: '';
+  position: absolute; left: 0; bottom: 0;
+  width: 0%; height: 1px;
+  background: var(--amber);
+  transition: width .35s var(--ease);
+}
+.nav-links a:hover{ color: var(--amber-hot); }
+.nav-links a:hover::after{ width: 100%; }
+
+.nav-cta{
+  display: none;
+}
+@media (min-width: 901px){
+  .nav-cta{
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 11px 22px;
+    border: 1px solid rgba(212,146,46,.5);
+    color: var(--amber-hot);
+    transition: all .35s var(--ease);
+  }
+  .nav-cta:hover{ background: var(--amber); color: var(--void); box-shadow: 0 0 28px rgba(212,146,46,.55); }
+}
+
+.nav-toggle{
+  display: none;
+  width: 26px; height: 18px;
+  position: relative;
+  z-index: 1100;
+}
+.nav-toggle span{
+  position: absolute; left: 0; width: 100%; height: 2px;
+  background: var(--limestone);
+  transition: all .35s var(--ease);
+}
+.nav-toggle span:nth-child(1){ top: 0; }
+.nav-toggle span:nth-child(2){ top: 8px; }
+.nav-toggle span:nth-child(3){ top: 16px; }
+.nav-toggle.open span:nth-child(1){ transform: translateY(8px) rotate(45deg); }
+.nav-toggle.open span:nth-child(2){ opacity: 0; }
+.nav-toggle.open span:nth-child(3){ transform: translateY(-8px) rotate(-45deg); }
+
+@media (max-width: 900px){
+  .nav-links{
+    position: fixed; inset: 0;
+    flex-direction: column; justify-content: center;
+    background: var(--void);
+    gap: 36px;
+    transform: translateX(100%);
+    transition: transform .5s var(--ease);
+    z-index: 1050;
+  }
+  .nav-links.open{ transform: translateX(0); }
+  .nav-links a{ font-size: 1.4rem; }
+  .nav-toggle{ display: block; }
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--void);
+}
+
+.hero-bg{
+  position: absolute; inset: 0;
+  z-index: 0;
+}
+.hero-bg img{
+  width: 100%; height: 100%; object-fit: cover;
+  filter: grayscale(35%) brightness(.42) contrast(1.15);
+  transform: scale(1.08);
+}
+.hero-bg::after{
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 30% 20%, rgba(212,146,46,0.16), transparent 60%),
+    linear-gradient(180deg, rgba(10,9,8,.55) 0%, rgba(10,9,8,.35) 40%, rgba(10,9,8,.92) 100%),
+    linear-gradient(90deg, rgba(10,9,8,.9) 0%, rgba(10,9,8,.15) 45%, rgba(10,9,8,.55) 100%);
+}
+
+/* drifting ember/dust particles */
+.embers{ position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.ember{
+  position: absolute;
+  bottom: -10px;
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: var(--amber-hot);
+  box-shadow: 0 0 6px 1px rgba(247,184,75,0.8);
+  opacity: 0;
+  animation: rise linear infinite;
+}
+@keyframes rise{
+  0%{ transform: translateY(0) translateX(0); opacity: 0; }
+  8%{ opacity: .85; }
+  90%{ opacity: .3; }
+  100%{ transform: translateY(-100vh) translateX(var(--drift, 30px)); opacity: 0; }
+}
+
+.hero-content{
+  position: relative; z-index: 2;
+  padding: 0 48px;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-left: 96px;
+}
+@media (max-width: 900px){ .hero-content{ padding: 0 24px; } }
+@media (min-width: 701px){ .hero-content{ padding-left: 96px; } }
+
+.hero-eyebrow{
+  opacity: 0;
+}
+
+.hero h1{
+  font-size: clamp(2.8rem, 7.4vw, 6.6rem);
+  color: var(--limestone);
+  margin-top: 22px;
+  overflow: hidden;
+}
+.hero h1 .line{ overflow: hidden; }
+.hero h1 .line span{
+  display: inline-block;
+  transform: translateY(115%);
+  will-change: transform;
+}
+.hero h1 .accent{ color: var(--amber); }
+
+.hero-sub{
+  margin-top: 28px;
+  max-width: 540px;
+  font-size: 1.08rem;
+  line-height: 1.7;
+  color: var(--ash);
+  opacity: 0;
+}
+
+.hero-actions{
+  margin-top: 44px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  opacity: 0;
+}
+
+.btn-glow{
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 36px;
+  background: var(--amber);
+  color: var(--void);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform .4s var(--ease), box-shadow .4s var(--ease);
+  box-shadow: 0 0 0 0 rgba(212,146,46,0);
+}
+.btn-glow::before{
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--amber-hot);
+  transform: translateX(-101%);
+  transition: transform .45s var(--ease);
+  z-index: -1;
+}
+.btn-glow:hover::before{ transform: translateX(0); }
+.btn-glow:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 8px 36px rgba(212,146,46,.5), 0 0 60px rgba(212,146,46,.25);
+}
+.btn-glow svg{ transition: transform .4s var(--ease); }
+.btn-glow:hover svg{ transform: translateX(5px); }
+
+.btn-ghost{
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--limestone);
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(236,231,218,.3);
+  transition: border-color .3s, color .3s;
+}
+.btn-ghost:hover{ color: var(--amber-hot); border-color: var(--amber-hot); }
+
+.hero-scroll{
+  position: absolute;
+  bottom: 42px; left: 96px;
+  z-index: 2;
+  display: flex; align-items: center; gap: 14px;
+  color: var(--ash);
+  font-size: 0.66rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+@media (max-width: 700px){ .hero-scroll{ left: 24px; } }
+.hero-scroll .line{
+  width: 1px; height: 46px;
+  background: rgba(236,231,218,.25);
+  position: relative;
+  overflow: hidden;
+}
+.hero-scroll .line::after{
+  content: '';
+  position: absolute; left: 0; top: -100%; width: 100%; height: 100%;
+  background: var(--amber);
+  animation: scrollline 2.2s ease-in-out infinite;
+}
+@keyframes scrollline{
+  0%{ top: -100%; }
+  50%{ top: 0%; }
+  100%{ top: 100%; }
+}
+
+.hero-meta{
+  position: absolute;
+  bottom: 42px; right: 48px;
+  z-index: 2;
+  display: flex; gap: 40px;
+  font-family: 'JetBrains Mono', monospace;
+}
+@media (max-width: 900px){ .hero-meta{ display: none; } }
+.hero-meta .m{ text-align: right; }
+.hero-meta .m b{
+  display: block; color: var(--amber-hot); font-size: 1.3rem; font-weight: 500;
+}
+.hero-meta .m small{
+  display: block; color: var(--ash); font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; margin-top: 4px;
+}
+
+/* ============================================================
+   ABOUT / COMPANY BIO
+   ============================================================ */
+.about{
+  background: var(--shale);
+  position: relative;
+}
+.about::before{
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212,146,46,.4), transparent);
+}
+
+.about-grid{
+  display: grid;
+  grid-template-columns: 0.9fr 1.4fr;
+  gap: 80px;
+  margin-top: 64px;
+  align-items: start;
+}
+@media (max-width: 900px){ .about-grid{ grid-template-columns: 1fr; gap: 40px; } }
+
+.about-head h2{
+  font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+  color: var(--limestone);
+}
+.about-head .pos{
+  margin-top: 26px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  color: var(--ash);
+  letter-spacing: 0.02em;
+  line-height: 1.9;
+}
+.about-head .pos b{ color: var(--amber-hot); font-weight: 500; }
+
+.reveal-text{
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  line-height: 1.55;
+  color: var(--ash);
+  font-weight: 400;
+}
+.reveal-text .word{
+  display: inline-block;
+  opacity: 0.12;
+  color: var(--limestone);
+  transition: none;
+}
+.reveal-text strong{ color: var(--limestone); font-weight: 500; }
+
+.about-pillars{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  margin-top: 72px;
+  background: var(--rock-2);
+  border: 1px solid var(--rock-2);
+}
+@media (max-width: 700px){ .about-pillars{ grid-template-columns: 1fr; } }
+.pillar{
+  background: var(--shale);
+  padding: 40px 32px;
+  transition: background .4s;
+}
+.pillar:hover{ background: var(--rock); }
+.pillar .num{
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--amber);
+  letter-spacing: 0.1em;
+}
+.pillar h3{
+  font-family: 'Archivo Expanded', sans-serif;
+  font-weight: 800;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  margin-top: 18px;
+  color: var(--limestone);
+}
+.pillar p{
+  margin-top: 12px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ash);
+}
+
+/* ============================================================
+   MEDIA GALLERY
+   ============================================================ */
+.gallery{
+  background: var(--void);
+  position: relative;
+}
+
+.gallery-head{
+  display: flex; justify-content: space-between; align-items: flex-end;
+  gap: 40px; flex-wrap: wrap;
+  margin-bottom: 56px;
+}
+.gallery-head h2{
+  font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+  color: var(--limestone);
+  margin-top: 18px;
+}
+.gallery-head p{
+  max-width: 360px;
+  color: var(--ash);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.grid-gallery{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: 240px 240px;
+  gap: 12px;
+}
+.g-item{
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--rock);
+}
+.g-item:nth-child(1){ grid-column: span 2; grid-row: span 2; }
+.g-item:nth-child(2){ grid-column: span 2; grid-row: span 1; }
+.g-item:nth-child(3){ grid-column: span 1; grid-row: span 1; }
+.g-item:nth-child(4){ grid-column: span 1; grid-row: span 1; }
+.g-item:nth-child(5){ grid-column: span 2; grid-row: span 1; }
+.g-item:nth-child(6){ grid-column: span 2; grid-row: span 1; }
+
+@media (max-width: 900px){
+  .grid-gallery{ grid-template-columns: repeat(2,1fr); grid-template-rows: none; }
+  .g-item, .g-item:nth-child(n){ grid-column: span 1 !important; grid-row: span 1 !important; height: 220px; }
+}
+
+.g-item img{
+  width: 100%; height: 100%; object-fit: cover;
+  filter: grayscale(20%) brightness(.78) contrast(1.08);
+  transform: scale(1.0);
+  transition: transform 1s var(--ease), filter .6s;
+}
+.g-item:hover img{ transform: scale(1.09); filter: grayscale(0%) brightness(.92) contrast(1.1); }
+
+.g-overlay{
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 22px;
+  background: linear-gradient(180deg, transparent 40%, rgba(10,9,8,.92) 100%);
+}
+.g-overlay .tag{
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--amber-hot);
+  opacity: 0; transform: translateY(8px);
+  transition: all .4s var(--ease);
+}
+.g-overlay h4{
+  font-family: 'Archivo Expanded', sans-serif;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  color: var(--limestone);
+  margin-top: 6px;
+  opacity: 0; transform: translateY(8px);
+  transition: all .45s var(--ease) .04s;
+}
+.g-item:hover .g-overlay .tag,
+.g-item:hover .g-overlay h4{ opacity: 1; transform: translateY(0); }
+
+.g-expand{
+  position: absolute; top: 18px; right: 18px;
+  width: 38px; height: 38px;
+  border: 1px solid rgba(236,231,218,.4);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transform: scale(.7);
+  transition: all .35s var(--ease);
+  background: rgba(10,9,8,.4);
+}
+.g-item:hover .g-expand{ opacity: 1; transform: scale(1); border-color: var(--amber); }
+
+/* Lightbox */
+.lightbox{
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(10,9,8,.96);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; visibility: hidden;
+  transition: opacity .4s var(--ease);
+  padding: 40px;
+}
+.lightbox.open{ opacity: 1; visibility: visible; }
+.lightbox img{
+  max-width: 88vw; max-height: 80vh; object-fit: contain;
+  transform: scale(.92);
+  transition: transform .45s var(--ease);
+  border: 1px solid var(--rock-2);
+}
+.lightbox.open img{ transform: scale(1); }
+.lightbox-caption{
+  position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+  text-align: center; font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem; letter-spacing: 0.1em; color: var(--ash); text-transform: uppercase;
+}
+.lightbox-caption b{ color: var(--amber-hot); }
+.lightbox-close{
+  position: absolute; top: 32px; right: 40px;
+  width: 44px; height: 44px;
+  border: 1px solid rgba(236,231,218,.3);
+  display: flex; align-items: center; justify-content: center;
+  transition: all .3s;
+}
+.lightbox-close:hover{ border-color: var(--amber); color: var(--amber); transform: rotate(90deg); }
+.lightbox-nav{
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 50px; height: 50px;
+  border: 1px solid rgba(236,231,218,.3);
+  display: flex; align-items: center; justify-content: center;
+  transition: all .3s;
+}
+.lightbox-nav:hover{ border-color: var(--amber); color: var(--amber); }
+.lightbox-nav.prev{ left: 24px; }
+.lightbox-nav.next{ right: 24px; }
+@media (max-width: 700px){ .lightbox-nav{ display: none; } }
+
+/* ============================================================
+   STATS
+   ============================================================ */
+.stats{
+  background: var(--shale);
+  position: relative;
+  overflow: hidden;
+}
+.stats-bg-num{
+  position: absolute;
+  top: -6%; right: -2%;
+  font-family: 'Archivo Expanded', sans-serif;
+  font-weight: 900;
+  font-size: 26vw;
+  color: rgba(212,146,46,0.045);
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+}
+
+.stats-head{ max-width: 640px; }
+.stats-head h2{
+  font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+  color: var(--limestone);
+  margin-top: 18px;
+}
+
+.stat-grid{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  margin-top: 72px;
+  background: var(--rock-2);
+  border: 1px solid var(--rock-2);
+}
+@media (max-width: 900px){ .stat-grid{ grid-template-columns: repeat(2,1fr); } }
+
+.stat-cell{
+  background: var(--shale);
+  padding: 48px 32px;
+  position: relative;
+  transition: background .4s;
+}
+.stat-cell:hover{ background: var(--rock); }
+.stat-cell .icon{ color: var(--amber); margin-bottom: 22px; }
+.stat-cell .num{
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(2.4rem, 4vw, 3.1rem);
+  font-weight: 500;
+  color: var(--limestone);
+  display: flex; align-items: baseline; gap: 4px;
+}
+.stat-cell .num .suffix{ font-size: 1.4rem; color: var(--amber-hot); }
+.stat-cell .label{
+  margin-top: 12px;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+.stat-cell .bar{
+  position: absolute; bottom: 0; left: 0; height: 2px;
+  width: 0%;
+  background: var(--amber);
+  transition: width 1.6s var(--ease);
+}
+
+/* ============================================================
+   CONTACT / CTA STRIP
+   ============================================================ */
+.cta-strip{
+  background: var(--void);
+  padding: 140px 0;
+  text-align: center;
+  position: relative;
+  border-top: 1px solid var(--rock-2);
+  border-bottom: 1px solid var(--rock-2);
+}
+.cta-strip h2{
+  font-size: clamp(2.2rem, 6vw, 4.6rem);
+  color: var(--limestone);
+}
+.cta-strip h2 .accent{ color: var(--amber); }
+.cta-strip p{
+  margin: 22px auto 0;
+  max-width: 480px;
+  color: var(--ash);
+}
+.cta-strip .btn-glow{ margin-top: 44px; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{
+  background: var(--shale);
+  padding: 90px 0 0;
+}
+.footer-top{
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 50px;
+  padding-bottom: 70px;
+  border-bottom: 1px solid var(--rock-2);
+}
+@media (max-width: 900px){
+  .footer-top{ grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+@media (max-width: 560px){
+  .footer-top{ grid-template-columns: 1fr; }
+}
+.footer-brand .logo{ margin-bottom: 18px; }
+.footer-brand p{
+  color: var(--ash);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  max-width: 320px;
+}
+.footer-socials{
+  display: flex; gap: 12px;
+  margin-top: 28px;
+}
+.footer-socials a{
+  width: 42px; height: 42px;
+  border: 1px solid var(--rock-2);
+  display: flex; align-items: center; justify-content: center;
+  transition: all .35s var(--ease);
+}
+.footer-socials a:hover{
+  border-color: var(--amber);
+  background: var(--amber);
+  color: var(--void);
+  transform: translateY(-4px);
+}
+
+.footer-col h5{
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 22px;
+}
+.footer-col ul{ list-style: none; }
+.footer-col li{ margin-bottom: 14px; }
+.footer-col a{
+  color: var(--ash);
+  font-size: 0.92rem;
+  transition: color .3s, padding-left .3s;
+  display: inline-block;
+}
+.footer-col a:hover{ color: var(--amber-hot); padding-left: 6px; }
+.footer-col .contact-item{
+  color: var(--ash); font-size: 0.92rem; line-height: 1.6; display: block; margin-bottom: 18px;
+}
+.footer-col .contact-item b{ color: var(--limestone); display: block; font-weight: 500; margin-bottom: 2px; }
+
+.footer-bottom{
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 30px 0;
+  flex-wrap: wrap; gap: 16px;
+  font-size: 0.78rem; color: var(--ash);
+  font-family: 'JetBrains Mono', monospace;
+}
+.footer-bottom a{ color: var(--ash); transition: color .3s; }
+.footer-bottom a:hover{ color: var(--amber-hot); }
+.footer-legal{ display: flex; gap: 24px; }
+
+/* misc */
+.fade-up{ opacity: 0; transform: translateY(50px); }
+</style>
+</head>
+<body style="">
+
+<div class="grain"></div>
+
+<!-- DEPTH GAUGE (signature element) -->
+<div class="depth-gauge" aria-hidden="true">
+  <span class="cap">SURFACE</span>
+  <div class="track">
+    <div class="fill" id="gaugeFill" style="height: 0%;"></div>
+    <div class="readout" id="gaugeReadout" style="top: 0%;">—0m</div>
+  </div>
+  <span class="cap">—1240m</span>
+</div>
+
+<!-- NAVIGATION -->
+<nav class="nav" id="nav">
+  <a href="file:///C:/Users/Hafeez/Desktop/Portfolio/index.html#home" class="logo">
+    <span class="mark">
+      <svg viewBox="0 0 40 40" fill="none">
+        <polygon points="20,3 36,12 36,28 20,37 4,28 4,12" stroke="#d4922e" stroke-width="1.4"></polygon>
+        <path d="M12 24 L20 14 L28 24 L23 24 L23 30 L17 30 L17 24 Z" fill="#d4922e"></path>
+      </svg>
+    </span>
+    <span class="name">
+      <span>KZCM</span>
+      <span class="sub">Family Enterprise</span>
+    </span>
+  </a>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="file:///C:/Users/Hafeez/Desktop/Portfolio/index.html#home" class="nav-link">Home</a></li>
+    <li><a href="file:///C:/Users/Hafeez/Desktop/Portfolio/index.html#about" class="nav-link">About</a></li>
+    <li><a href="file:///C:/Users/Hafeez/Desktop/Portfolio/index.html#media" class="nav-link">Media</a></li>
+    <li><a href="file:///C:/Users/Hafeez/Desktop/Portfolio/index.html#stats" class="nav-link">Stats</a></li>
+    <li><a href="file:///C:/Users/Hafeez/Desktop/Portfolio/index.html#contact" class="nav-link">Contact</a></li>
+  </ul>
+
+  <a href="file:///C:/Users/Hafeez/Desktop/Portfolio/index.html#contact" class="nav-cta">Request Access →</a>
+
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ============================================================ -->
+<!-- HERO -->
+<!-- ============================================================ -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <img src="./Kabir Zaman Coal Mines — Mining the Foundation of Tomorrow_files/photo-1605000797499-95a51c5269ae" alt="Open pit coal mine at depth" id="heroImg" style="translate: none; rotate: none; scale: none; transform: scale(1.08, 1.08);">
+  </div>
+  <div class="embers" id="embers"><div class="ember" style="left: 33.2737%; width: 4.39103px; height: 4.39103px; animation-duration: 9.23776s; animation-delay: 10.9963s; --drift: -39.85010939363532px;"></div><div class="ember" style="left: 26.5401%; width: 2.81928px; height: 2.81928px; animation-duration: 11.2786s; animation-delay: 11.6236s; --drift: 1.2076274481337492px;"></div><div class="ember" style="left: 72.986%; width: 4.45935px; height: 4.45935px; animation-duration: 8.10003s; animation-delay: 1.55951s; --drift: 16.64043244979355px;"></div><div class="ember" style="left: 18.5113%; width: 4.29551px; height: 4.29551px; animation-duration: 13.472s; animation-delay: 0.461103s; --drift: 35.12303884344915px;"></div><div class="ember" style="left: 14.0614%; width: 3.54593px; height: 3.54593px; animation-duration: 14.302s; animation-delay: 7.85715s; --drift: -27.708250830044285px;"></div><div class="ember" style="left: 15.4033%; width: 4.43278px; height: 4.43278px; animation-duration: 7.68676s; animation-delay: 2.55605s; --drift: -4.189775571115916px;"></div><div class="ember" style="left: 88.3866%; width: 3.16898px; height: 3.16898px; animation-duration: 8.26369s; animation-delay: 10.6007s; --drift: -29.220301083794233px;"></div><div class="ember" style="left: 99.5125%; width: 3.88978px; height: 3.88978px; animation-duration: 8.76212s; animation-delay: 10.4995s; --drift: 28.184924859209744px;"></div><div class="ember" style="left: 78.5643%; width: 3.66123px; height: 3.66123px; animation-duration: 12.7245s; animation-delay: 8.59786s; --drift: -5.124710704340956px;"></div><div class="ember" style="left: 78.9579%; width: 4.1654px; height: 4.1654px; animation-duration: 15.0247s; animation-delay: 0.799381s; --drift: -10.028732608300707px;"></div><div class="ember" style="left: 0.65332%; width: 3.01054px; height: 3.01054px; animation-duration: 11.4817s; animation-delay: 10.3323s; --drift: -5.038500318604903px;"></div><div class="ember" style="left: 27.8874%; width: 2.26329px; height: 2.26329px; animation-duration: 12.9151s; animation-delay: 4.52716s; --drift: -15.980773698504159px;"></div><div class="ember" style="left: 90.9019%; width: 2.70192px; height: 2.70192px; animation-duration: 14.8752s; animation-delay: 1.41243s; --drift: 2.980515820445703px;"></div><div class="ember" style="left: 27.9243%; width: 4.26169px; height: 4.26169px; animation-duration: 11.3103s; animation-delay: 10.8994s; --drift: 25.839427867292898px;"></div><div class="ember" style="left: 31.2335%; width: 2.93661px; height: 2.93661px; animation-duration: 13.9351s; animation-delay: 5.39374s; --drift: -24.55685070185643px;"></div><div class="ember" style="left: 95.767%; width: 2.29111px; height: 2.29111px; animation-duration: 8.59251s; animation-delay: 9.79943s; --drift: -32.992988397484325px;"></div><div class="ember" style="left: 83.8414%; width: 2.88458px; height: 2.88458px; animation-duration: 15.4787s; animation-delay: 2.6007s; --drift: -25.208865070325636px;"></div><div class="ember" style="left: 95.8793%; width: 3.53426px; height: 3.53426px; animation-duration: 13.1959s; animation-delay: 0.062315s; --drift: 19.797006334154148px;"></div><div class="ember" style="left: 9.40716%; width: 2.56329px; height: 2.56329px; animation-duration: 7.65022s; animation-delay: 10.7717s; --drift: 0.0444871410379406px;"></div><div class="ember" style="left: 81.777%; width: 2.85478px; height: 2.85478px; animation-duration: 10.7027s; animation-delay: 10.6297s; --drift: 31.04144431259948px;"></div><div class="ember" style="left: 32.3699%; width: 2.86033px; height: 2.86033px; animation-duration: 8.50527s; animation-delay: 8.39436s; --drift: 9.037775598785494px;"></div><div class="ember" style="left: 89.0706%; width: 3.13701px; height: 3.13701px; animation-duration: 7.83388s; animation-delay: 0.267573s; --drift: -20.877053542668655px;"></div><div class="ember" style="left: 46.1935%; width: 3.15472px; height: 3.15472px; animation-duration: 7.57306s; animation-delay: 4.934s; --drift: 10.410402132336898px;"></div><div class="ember" style="left: 45.2032%; width: 3.6597px; height: 3.6597px; animation-duration: 11.3109s; animation-delay: 0.0335082s; --drift: -5.76756385687294px;"></div><div class="ember" style="left: 16.0433%; width: 2.79861px; height: 2.79861px; animation-duration: 15.0416s; animation-delay: 4.8774s; --drift: 32.78661170643396px;"></div><div class="ember" style="left: 61.648%; width: 2.5123px; height: 2.5123px; animation-duration: 9.11498s; animation-delay: 5.73949s; --drift: -34.02900925229743px;"></div></div>
+
+  <div class="hero-content">
+    <div class="eyebrow hero-eyebrow" id="heroEyebrow" style="opacity: 1;">KABIR ZAMAN COAL MINES — SINCE THE FIRST SEAM</div>
+    <h1 class="display">
+      <span class="line"><span style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">WE GO WHERE</span></span><br>
+      <span class="line"><span style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">THE EARTH HOLDS <span class="accent" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">ITS FIRE.</span></span></span>
+    </h1>
+    <p class="hero-sub" id="heroSub" style="opacity: 1;">
+      A family-built coal mining enterprise extracting energy at scale — engineered for safety, accountable to the land, and trusted across three generations of operation.
+    </p>
+    <div class="hero-actions" id="heroActions" style="opacity: 1;">
+      <a href="file:///C:/Users/Hafeez/Desktop/Portfolio/index.html#stats" class="btn-glow">
+        View Our Operations
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"></path></svg>
+      </a>
+      <a href="file:///C:/Users/Hafeez/Desktop/Portfolio/index.html#contact" class="btn-ghost">Partner With Us</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="line"></div>
+  </div>
+
+  <div class="hero-meta">
+    <div class="m"><b>1,240m</b><small>Max Shaft Depth</small></div>
+    <div class="m"><b>3</b><small>Generations</small></div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ABOUT / COMPANY BIO -->
+<!-- ============================================================ -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="eyebrow">—120M / COMPANY RECORD</div>
+    <div class="about-grid">
+      <div class="about-head" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+        <h2 class="display">A Family<br>Beneath The<br>Surface.</h2>
+        <p class="pos">
+          HEADQUARTERS<br>
+          <b>Quetta Basin Operations, PK</b><br><br>
+          FOUNDED<br>
+          <b>Three generations of extraction</b><br><br>
+          WORKFORCE<br>
+          <b>1,400+ miners, engineers &amp; operators</b>
+        </p>
+      </div>
+
+      <div>
+        <p class="reveal-text" id="revealText"><span class="word" style="opacity: 0.12;">Kabir</span> <span class="word" style="opacity: 0.12;">Zaman</span> <span class="word" style="opacity: 0.12;">Coal</span> <span class="word" style="opacity: 0.12;">Mines</span> <span class="word" style="opacity: 0.12;">began</span> <span class="word" style="opacity: 0.12;">as</span> <span class="word" style="opacity: 0.12;">one</span> <span class="word" style="opacity: 0.12;">family's</span> <span class="word" style="opacity: 0.12;">claim</span> <span class="word" style="opacity: 0.12;">on</span> <span class="word" style="opacity: 0.12;">a</span> <span class="word" style="opacity: 0.12;">single</span> <span class="word" style="opacity: 0.12;">seam,</span> <span class="word" style="opacity: 0.12;">and</span> <span class="word" style="opacity: 0.12;">grew</span> <span class="word" style="opacity: 0.12;">into</span> <span class="word" style="opacity: 0.12;">a</span> <span class="word" style="opacity: 0.12;">company</span> <span class="word" style="opacity: 0.12;">that</span> <span class="word" style="opacity: 0.12;">still</span> <span class="word" style="opacity: 0.12;">answers</span> <span class="word" style="opacity: 0.12;">to</span> <span class="word" style="opacity: 0.12;">that</span> <span class="word" style="opacity: 0.12;">same</span> <span class="word" style="opacity: 0.12;">name.</span> <span class="word" style="opacity: 0.12;">We</span> <span class="word" style="opacity: 0.12;">are</span> <span class="word" style="opacity: 0.12;">not</span> <span class="word" style="opacity: 0.12;">a</span> <span class="word" style="opacity: 0.12;">corporation</span> <span class="word" style="opacity: 0.12;">that</span> <span class="word" style="opacity: 0.12;">discovered</span> <span class="word" style="opacity: 0.12;">coal</span> <span class="word" style="opacity: 0.12;">—</span> <span class="word" style="opacity: 0.12;">we</span> <span class="word" style="opacity: 0.12;">are</span> <span class="word" style="opacity: 0.12;">a</span> <span class="word" style="opacity: 0.12;">family</span> <span class="word" style="opacity: 0.12;">that</span> <span class="word" style="opacity: 0.12;">has</span> <span class="word" style="opacity: 0.12;">lived</span> <span class="word" style="opacity: 0.12;">inside</span> <span class="word" style="opacity: 0.12;">this</span> <span class="word" style="opacity: 0.12;">industry</span> <span class="word" style="opacity: 0.12;">for</span> <span class="word" style="opacity: 0.12;">three</span> <span class="word" style="opacity: 0.12;">generations,</span> <span class="word" style="opacity: 0.12;">and</span> <span class="word" style="opacity: 0.12;">built</span> <span class="word" style="opacity: 0.12;">every</span> <span class="word" style="opacity: 0.12;">shaft,</span> <span class="word" style="opacity: 0.12;">contract,</span> <span class="word" style="opacity: 0.12;">and</span> <span class="word" style="opacity: 0.12;">crew</span> <span class="word" style="opacity: 0.12;">around</span> <span class="word" style="opacity: 0.12;">a</span> <span class="word" style="opacity: 0.12;">simple</span> <span class="word" style="opacity: 0.12;">belief:</span> <span class="word" style="opacity: 0.12;">the</span> <span class="word" style="opacity: 0.12;">ground</span> <span class="word" style="opacity: 0.12;">gives</span> <span class="word" style="opacity: 0.12;">more</span> <span class="word" style="opacity: 0.12;">when</span> <span class="word" style="opacity: 0.12;">you</span> <span class="word" style="opacity: 0.12;">respect</span> <span class="word" style="opacity: 0.12;">it.</span> <span class="word" style="opacity: 0.12;">Today</span> <span class="word" style="opacity: 0.12;">we</span> <span class="word" style="opacity: 0.12;">run</span> <span class="word" style="opacity: 0.12;">deep-seam</span> <span class="word" style="opacity: 0.12;">and</span> <span class="word" style="opacity: 0.12;">open-pit</span> <span class="word" style="opacity: 0.12;">operations</span> <span class="word" style="opacity: 0.12;">at</span> <span class="word" style="opacity: 0.12;">scale,</span> <span class="word" style="opacity: 0.12;">supplying</span> <span class="word" style="opacity: 0.12;">industrial</span> <span class="word" style="opacity: 0.12;">and</span> <span class="word" style="opacity: 0.12;">energy</span> <span class="word" style="opacity: 0.12;">partners</span> <span class="word" style="opacity: 0.12;">across</span> <span class="word" style="opacity: 0.12;">the</span> <span class="word" style="opacity: 0.12;">region,</span> <span class="word" style="opacity: 0.12;">while</span> <span class="word" style="opacity: 0.12;">holding</span> <span class="word" style="opacity: 0.12;">to</span> <span class="word" style="opacity: 0.12;">the</span> <span class="word" style="opacity: 0.12;">standard</span> <span class="word" style="opacity: 0.12;">our</span> <span class="word" style="opacity: 0.12;">founder</span> <span class="word" style="opacity: 0.12;">set</span> <span class="word" style="opacity: 0.12;">underground</span> <span class="word" style="opacity: 0.12;">—</span> <span class="word" style="opacity: 0.12;">safety</span> <span class="word" style="opacity: 0.12;">first,</span> <span class="word" style="opacity: 0.12;">sustainability</span> <span class="word" style="opacity: 0.12;">always,</span> <span class="word" style="opacity: 0.12;">and</span> <span class="word" style="opacity: 0.12;">a</span> <span class="word" style="opacity: 0.12;">mine</span> <span class="word" style="opacity: 0.12;">that</span> <span class="word" style="opacity: 0.12;">leaves</span> <span class="word" style="opacity: 0.12;">the</span> <span class="word" style="opacity: 0.12;">next</span> <span class="word" style="opacity: 0.12;">generation</span> <span class="word" style="opacity: 0.12;">something</span> <span class="word" style="opacity: 0.12;">worth</span> <span class="word" style="opacity: 0.12;">inheriting.</span></p>
+
+        <div class="about-pillars fade-up" id="pillars" style="translate: none; rotate: none; scale: none; transform: translate(0px, 50px); opacity: 0;">
+          <div class="pillar" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+            <div class="num mono">SAFETY</div>
+            <h3>Zero-Compromise<br>Protocol</h3>
+            <p>Every shift begins with a full safety briefing and gas-level clearance — non-negotiable, no exceptions, no shortcuts.</p>
+          </div>
+          <div class="pillar" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+            <div class="num mono">SCALE</div>
+            <h3>Deep-Seam<br>Capability</h3>
+            <p>Modern excavation fleet and shaft engineering capable of sustained extraction at depths beyond 1,200 metres.</p>
+          </div>
+          <div class="pillar" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+            <div class="num mono">LEGACY</div>
+            <h3>Land We Plan<br>To Return To</h3>
+            <p>Active land rehabilitation and emissions monitoring run alongside every site we operate — not after it closes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- MEDIA GALLERY -->
+<!-- ============================================================ -->
+<section class="gallery section" id="media">
+  <div class="wrap">
+    <div class="gallery-head">
+      <div>
+        <div class="eyebrow">—340M / FIELD RECORD</div>
+        <h2 class="display">Inside The<br>Operation.</h2>
+      </div>
+      <p>Unfiltered footage from our active sites — extraction faces, processing lines, and the fleet that keeps them running.</p>
+    </div>
+
+    <div class="grid-gallery" id="galleryGrid">
+      <div class="g-item" data-caption="Primary excavation face, Shaft 4" data-tag="Extraction" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+        <img src="./Kabir Zaman Coal Mines — Mining the Foundation of Tomorrow_files/photo-1605000797499-95a51c5269ae(1)" alt="Deep mine extraction face">
+        <div class="g-overlay"><div class="tag mono">Extraction</div><h4>Shaft 4 — Active Face</h4></div>
+        <div class="g-expand"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" stroke="#ece7da" stroke-width="1.4"></path></svg></div>
+      </div>
+      <div class="g-item" data-caption="Heavy excavator fleet, surface yard" data-tag="Heavy Equipment" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+        <img src="./Kabir Zaman Coal Mines — Mining the Foundation of Tomorrow_files/photo-1581094288338-2314dddb7ece" alt="Heavy excavator at coal mine">
+        <div class="g-overlay"><div class="tag mono">Heavy Equipment</div><h4>Excavator Fleet</h4></div>
+        <div class="g-expand"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" stroke="#ece7da" stroke-width="1.4"></path></svg></div>
+      </div>
+      <div class="g-item" data-caption="Raw coal stockpile, processing yard" data-tag="Processing" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+        <img src="./Kabir Zaman Coal Mines — Mining the Foundation of Tomorrow_files/photo-1518709268805-4e9042af2176" alt="Raw coal stockpile">
+        <div class="g-overlay"><div class="tag mono">Processing</div><h4>Raw Stockpile</h4></div>
+        <div class="g-expand"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" stroke="#ece7da" stroke-width="1.4"></path></svg></div>
+      </div>
+      <div class="g-item" data-caption="Night shift, surface lighting rig" data-tag="Operations" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+        <img src="./Kabir Zaman Coal Mines — Mining the Foundation of Tomorrow_files/photo-1497440001374-f26997328c1b" alt="Industrial site at night">
+        <div class="g-overlay"><div class="tag mono">Operations</div><h4>Night Shift Rig</h4></div>
+        <div class="g-expand"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" stroke="#ece7da" stroke-width="1.4"></path></svg></div>
+      </div>
+      <div class="g-item" data-caption="Conveyor transport, load-out station" data-tag="Logistics" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+        <img src="./Kabir Zaman Coal Mines — Mining the Foundation of Tomorrow_files/photo-1565514020179-026b92b2d70b" alt="Industrial conveyor system">
+        <div class="g-overlay"><div class="tag mono">Logistics</div><h4>Load-Out Station</h4></div>
+        <div class="g-expand"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" stroke="#ece7da" stroke-width="1.4"></path></svg></div>
+      </div>
+      <div class="g-item" data-caption="Crew briefing, Shaft 2 entrance" data-tag="Crew" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+        <img src="./Kabir Zaman Coal Mines — Mining the Foundation of Tomorrow_files/photo-1578259314237-1ccd0a40b6e9" alt="Mining crew at site">
+        <div class="g-overlay"><div class="tag mono">Crew</div><h4>Shaft 2 Briefing</h4></div>
+        <div class="g-expand"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4" stroke="#ece7da" stroke-width="1.4"></path></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 2l14 14M16 2L2 16" stroke="#ece7da" stroke-width="1.5"></path></svg></button>
+  <button class="lightbox-nav prev" id="lightboxPrev"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M11 3L5 9l6 6" stroke="#ece7da" stroke-width="1.6"></path></svg></button>
+  <img src="file:///C:/Users/Hafeez/Desktop/Portfolio/index.html" alt="" id="lightboxImg">
+  <button class="lightbox-nav next" id="lightboxNext"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M7 3l6 6-6 6" stroke="#ece7da" stroke-width="1.6"></path></svg></button>
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- YEARLY STATISTICS -->
+<!-- ============================================================ -->
+<section class="stats section" id="stats">
+  <div class="stats-bg-num">KZ</div>
+  <div class="wrap">
+    <div class="eyebrow">—780M / OPERATIONAL RECORD</div>
+    <div class="stats-head" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px); opacity: 1;">
+      <h2 class="display">The Numbers<br>Beneath It All.</h2>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-cell">
+        <div class="icon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M4 22h20M7 22V12l4-4 4 4v10M15 22V8l4-4 4 4v14" stroke="#d4922e" stroke-width="1.6"></path></svg></div>
+        <div class="num"><span class="counter" data-target="2400000" data-suffix="">2,400,000</span></div>
+        <div class="label">Annual Output (Tons)</div>
+        <div class="bar" style="width: 100%;"></div>
+      </div>
+      <div class="stat-cell">
+        <div class="icon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 3l9 4v7c0 6-4 9.5-9 11-5-1.5-9-5-9-11V7l9-4z" stroke="#d4922e" stroke-width="1.6"></path></svg></div>
+        <div class="num"><span class="counter" data-target="1850" data-suffix="">1,850</span><span class="suffix">days</span></div>
+        <div class="label">Safety Milestone Streak</div>
+        <div class="bar" style="width: 100%;"></div>
+      </div>
+      <div class="stat-cell">
+        <div class="icon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="3" y="10" width="14" height="9" rx="1" stroke="#d4922e" stroke-width="1.6"></rect><path d="M17 13h4l4 3v3h-8" stroke="#d4922e" stroke-width="1.6"></path><circle cx="8" cy="22" r="2" stroke="#d4922e" stroke-width="1.6"></circle><circle cx="20" cy="22" r="2" stroke="#d4922e" stroke-width="1.6"></circle></svg></div>
+        <div class="num"><span class="counter" data-target="86" data-suffix="">86</span></div>
+        <div class="label">Heavy Fleet Vehicles</div>
+        <div class="bar" style="width: 100%;"></div>
+      </div>
+      <div class="stat-cell">
+        <div class="icon"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 2v24M2 14h24" stroke="#d4922e" stroke-width="1.6"></path><circle cx="14" cy="14" r="11" stroke="#d4922e" stroke-width="1.6"></circle></svg></div>
+        <div class="num"><span class="counter" data-target="47" data-suffix="">47</span><span class="suffix">yrs</span></div>
+        <div class="label">Years of Excellence</div>
+        <div class="bar" style="width: 100%;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- CTA STRIP -->
+<!-- ============================================================ -->
+<section class="cta-strip" id="contact">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content: center; translate: none; rotate: none; scale: none; transform: translate(0px, 30px); opacity: 0;">—1120M / FINAL DESCENT</div>
+    <h2 class="display" style="margin-top: 18px; translate: none; rotate: none; scale: none; transform: translate(0px, 30px); opacity: 0;">Let's Build<br>Something <span class="accent">Lasting.</span></h2>
+    <p style="translate: none; rotate: none; scale: none; transform: translate(0px, 30px); opacity: 0;">Whether you're sourcing coal at scale or exploring a long-term supply partnership, our team responds within one business day.</p>
+    <a href="mailto:contact@kabirzamancoal.com" class="btn-glow" style="translate: none; rotate: none; scale: none; transform: translate(0px, 30px); opacity: 0;">
+      Start The Conversation
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"></path></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- FOOTER -->
+<!-- ============================================================ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand" style="translate: none; rotate: none; scale: none; transform: translate(0px, 30px); opacity: 0;">
+        <a href="file:///C:/Users/Hafeez/Desktop/Portfolio/index.html#home" class="logo">
+          <span class="mark">
+            <svg viewBox="0 0 40 40" fill="none">
+              <polygon points="20,3 36,12 36,28 20,37 4,28 4,12" stroke="#d4922e" stroke-width="1.4"></polygon>
+              <path d="M12 24 L20 14 L28 24 L23 24 L23 30 L17 30 L17 24 Z" fill="#d4922e"></path>
+            </svg>
+          </span>
+          <span class="name"><span>KZ Coal Mines</span></span>
+        </a>
+        <p>A family-owned coal mining enterprise operating deep-seam and open-pit sites with a commitment to safety, scale, and the land we work.</p>
+        <div class="footer-socials">
+          <a href="file:///C:/Users/Hafeez/Desktop/Portfolio/index.html#" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3V9zm6 0h3.8v1.7h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.6 4.78 6V21h-4v-5.6c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.97V21H9V9z"></path></svg></a>
+          <a href="file:///C:/Users/Hafeez/Desktop/Portfolio/index.html#" aria-label="Twitter"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 5.9c-.7.3-1.5.5-2.3.6.8-.5 1.5-1.3 1.8-2.3-.8.5-1.7.8-2.6 1a3.7 3.7 0 00-6.4 2.5c0 .3 0 .6.1.8C9 8.3 6 6.6 4 4c-1.3 2.2-.6 5 1.6 6.3-.6 0-1.3-.2-1.8-.5 0 2.3 1.6 4.2 3.8 4.6-.4.1-.9.2-1.3.2-.3 0-.6 0-.9-.1.6 1.9 2.4 3.3 4.5 3.3-1.7 1.3-3.8 2.1-6 2.1H3c2.2 1.4 4.7 2.2 7.5 2.2 9 0 13.9-7.5 13.9-14v-.6c.9-.7 1.7-1.5 2.3-2.4z"></path></svg></a>
+          <a href="file:///C:/Users/Hafeez/Desktop/Portfolio/index.html#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.06C22 6.5 17.5 2 12 2S2 6.5 2 12.06c0 5 3.66 9.16 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.5 1.49-3.89 3.78-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.45 2.91h-2.33V22c4.78-.78 8.44-4.94 8.44-9.94z"></path></svg></a>
+        </div>
+      </div>
+
+      <div class="footer-col" style="translate: none; rotate: none; scale: none; transform: translate(0px, 30px); opacity: 0;">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="file:///C:/Users/Hafeez/Desktop/Portfolio/index.html#home">Home</a></li>
+          <li><a href="file:///C:/Users/Hafeez/Desktop/Portfolio/index.html#about">About Us</a></li>
+          <li><a href="file:///C:/Users/Hafeez/Desktop/Portfolio/index.html#media">Media Gallery</a></li>
+          <li><a href="file:///C:/Users/Hafeez/Desktop/Portfolio/index.html#stats">Statistics</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col" style="translate: none; rotate: none; scale: none; transform: translate(0px, 30px); opacity: 0;">
+        <h5>Operations</h5>
+        <ul>
+          <li><a href="file:///C:/Users/Hafeez/Desktop/Portfolio/index.html#about">Deep-Seam Mining</a></li>
+          <li><a href="file:///C:/Users/Hafeez/Desktop/Portfolio/index.html#about">Open-Pit Extraction</a></li>
+          <li><a href="file:///C:/Users/Hafeez/Desktop/Portfolio/index.html#about">Coal Processing</a></li>
+          <li><a href="file:///C:/Users/Hafeez/Desktop/Portfolio/index.html#about">Fleet &amp; Logistics</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col" style="translate: none; rotate: none; scale: none; transform: translate(0px, 30px); opacity: 0;">
+        <h5>Contact</h5>
+        <span class="contact-item"><b>Head Office</b>Quetta Basin Industrial Zone, PK</span>
+        <span class="contact-item"><b>Phone</b>+92 300 000 0000</span>
+        <span class="contact-item"><b>Email</b>contact@kabirzamancoal.com</span>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Kabir Zaman Coal Mines. All rights reserved.</span>
+      <div class="footer-legal">
+        <a href="file:///C:/Users/Hafeez/Desktop/Portfolio/index.html#">Privacy Policy</a>
+        <a href="file:///C:/Users/Hafeez/Desktop/Portfolio/index.html#">Safety Standards</a>
+        <a href="file:///C:/Users/Hafeez/Desktop/Portfolio/index.html#">Terms</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="./Kabir Zaman Coal Mines — Mining the Foundation of Tomorrow_files/gsap.min.js.download"></script>
+<script src="./Kabir Zaman Coal Mines — Mining the Foundation of Tomorrow_files/ScrollTrigger.min.js.download"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+/* ============================================================
+   NAV: scroll state + mobile toggle + smooth-scroll close
+   ============================================================ */
+const nav = document.getElementById('nav');
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+navToggle.addEventListener('click', () => {
+  navToggle.classList.toggle('open');
+  navLinks.classList.toggle('open');
+});
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.addEventListener('click', () => {
+    navToggle.classList.remove('open');
+    navLinks.classList.remove('open');
+  });
+});
+
+/* ============================================================
+   SIGNATURE: DEPTH GAUGE — fills as the user scrolls the page
+   ============================================================ */
+const gaugeFill = document.getElementById('gaugeFill');
+const gaugeReadout = document.getElementById('gaugeReadout');
+const MAX_DEPTH = 1240; // metres, matches hero stat + footer cap
+
+function updateGauge(){
+  const scrollTop = window.scrollY;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = max > 0 ? Math.min(scrollTop / max, 1) : 0;
+  gaugeFill.style.height = (pct * 100) + '%';
+  gaugeReadout.style.top = (pct * 100) + '%';
+  gaugeReadout.textContent = '—' + Math.round(pct * MAX_DEPTH) + 'm';
+}
+window.addEventListener('scroll', updateGauge, { passive: true });
+updateGauge();
+
+/* ============================================================
+   HERO: load-in sequence
+   ============================================================ */
+window.addEventListener('DOMContentLoaded', () => {
+  const tl = gsap.timeline({ delay: 0.2 });
+  tl.to('.hero-eyebrow', { opacity: 1, duration: .6, ease: 'power2.out' })
+    .to('.hero h1 .line span', { y: 0, duration: 1, ease: 'power4.out', stagger: 0.12 }, '-=0.3')
+    .to('.hero-sub', { opacity: 1, duration: .8, ease: 'power2.out' }, '-=0.5')
+    .to('.hero-actions', { opacity: 1, duration: .8, ease: 'power2.out' }, '-=0.5');
+});
+
+/* subtle hero parallax on the background image */
+gsap.to('#heroImg', {
+  yPercent: 14,
+  ease: 'none',
+  scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+});
+
+/* ============================================================
+   EMBER PARTICLES (ambient atmosphere in hero)
+   ============================================================ */
+const embersContainer = document.getElementById('embers');
+const EMBER_COUNT = 26;
+for (let i = 0; i < EMBER_COUNT; i++){
+  const e = document.createElement('div');
+  e.className = 'ember';
+  const left = Math.random() * 100;
+  const dur = 7 + Math.random() * 9;
+  const delay = Math.random() * 12;
+  const drift = (Math.random() * 80 - 40) + 'px';
+  const size = 2 + Math.random() * 2.5;
+  e.style.left = left + '%';
+  e.style.width = size + 'px';
+  e.style.height = size + 'px';
+  e.style.animationDuration = dur + 's';
+  e.style.animationDelay = delay + 's';
+  e.style.setProperty('--drift', drift);
+  embersContainer.appendChild(e);
+}
+
+/* ============================================================
+   ABOUT: word-by-word reveal on scroll
+   ============================================================ */
+const revealEl = document.getElementById('revealText');
+const words = revealEl.textContent.trim().split(/\s+/);
+revealEl.innerHTML = words.map(w => `<span class="word">${w}</span>`).join(' ');
+
+ScrollTrigger.create({
+  trigger: revealEl,
+  start: 'top 80%',
+  end: 'bottom 40%',
+  scrub: 0.4,
+  onUpdate(self){
+    const progress = self.progress;
+    const total = document.querySelectorAll('.reveal-text .word').length;
+    const activeCount = Math.floor(progress * total * 1.25);
+    document.querySelectorAll('.reveal-text .word').forEach((w, i) => {
+      w.style.opacity = i < activeCount ? 1 : 0.12;
+    });
+  }
+});
+
+gsap.from('#pillars', {
+  opacity: 0, y: 50, duration: 1, ease: 'power3.out',
+  scrollTrigger: { trigger: '#pillars', start: 'top 85%' }
+});
+
+gsap.utils.toArray('.pillar').forEach((p, i) => {
+  gsap.from(p, {
+    opacity: 0, y: 30, duration: .8, delay: i * 0.12, ease: 'power2.out',
+    scrollTrigger: { trigger: '#pillars', start: 'top 85%' }
+  });
+});
+
+/* about head + eyebrow reveal */
+gsap.from('.about-head', {
+  opacity: 0, x: -30, duration: 1, ease: 'power3.out',
+  scrollTrigger: { trigger: '.about-head', start: 'top 85%' }
+});
+
+/* ============================================================
+   GALLERY: staggered reveal + lightbox
+   ============================================================ */
+gsap.utils.toArray('.g-item').forEach((item, i) => {
+  gsap.from(item, {
+    opacity: 0, y: 60, duration: .9, delay: (i % 4) * 0.08, ease: 'power3.out',
+    scrollTrigger: { trigger: item, start: 'top 92%' }
+  });
+});
+
+const galleryItems = Array.from(document.querySelectorAll('.g-item'));
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxCaption = document.getElementById('lightboxCaption');
+let currentIndex = 0;
+
+function openLightbox(index){
+  currentIndex = index;
+  const item = galleryItems[index];
+  const img = item.querySelector('img');
+  lightboxImg.src = img.src.replace('w=1400','w=2000').replace('w=1000','w=2000');
+  lightboxImg.alt = img.alt;
+  lightboxCaption.innerHTML = `<b>${item.dataset.tag}</b> — ${item.dataset.caption}`;
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox(){
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+}
+galleryItems.forEach((item, i) => item.addEventListener('click', () => openLightbox(i)));
+document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+document.getElementById('lightboxNext').addEventListener('click', () => openLightbox((currentIndex + 1) % galleryItems.length));
+document.getElementById('lightboxPrev').addEventListener('click', () => openLightbox((currentIndex - 1 + galleryItems.length) % galleryItems.length));
+document.addEventListener('keydown', (e) => {
+  if (!lightbox.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowRight') openLightbox((currentIndex + 1) % galleryItems.length);
+  if (e.key === 'ArrowLeft') openLightbox((currentIndex - 1 + galleryItems.length) % galleryItems.length);
+});
+
+/* ============================================================
+   STATS: animated number counters + bar fill
+   ============================================================ */
+document.querySelectorAll('.stat-cell').forEach(cell => {
+  const counter = cell.querySelector('.counter');
+  const bar = cell.querySelector('.bar');
+  const target = parseFloat(counter.dataset.target);
+
+  ScrollTrigger.create({
+    trigger: cell,
+    start: 'top 85%',
+    once: true,
+    onEnter(){
+      bar.style.width = '100%';
+      gsap.to({ val: 0 }, {
+        val: target,
+        duration: 2.1,
+        ease: 'power2.out',
+        onUpdate(){
+          const v = this.targets()[0].val;
+          counter.textContent = Math.floor(v).toLocaleString('en-US');
+        },
+        onComplete(){
+          counter.textContent = target.toLocaleString('en-US');
+        }
+      });
+    }
+  });
+});
+
+gsap.from('.stats-head', {
+  opacity: 0, y: 40, duration: 1, ease: 'power3.out',
+  scrollTrigger: { trigger: '.stats-head', start: 'top 85%' }
+});
+
+/* ============================================================
+   CTA STRIP + FOOTER reveal
+   ============================================================ */
+gsap.from('.cta-strip .wrap > *', {
+  opacity: 0, y: 30, duration: .9, stagger: 0.1, ease: 'power3.out',
+  scrollTrigger: { trigger: '.cta-strip', start: 'top 80%' }
+});
+
+gsap.from('.footer-top > *', {
+  opacity: 0, y: 30, duration: .8, stagger: 0.08, ease: 'power2.out',
+  scrollTrigger: { trigger: 'footer', start: 'top 90%' }
+});
+
+/* generic fade-up utility for any future sections */
+gsap.utils.toArray('.fade-up').forEach(el => {
+  if (el.id === 'pillars') return; // handled above with custom stagger
+  gsap.from(el, {
+    opacity: 0, y: 50, duration: 1, ease: 'power3.out',
+    scrollTrigger: { trigger: el, start: 'top 85%' }
+  });
+});
+
+/* refresh ScrollTrigger after full load (images etc.) */
+window.addEventListener('load', () => ScrollTrigger.refresh());
+</script>
+
+
+</body></html>
